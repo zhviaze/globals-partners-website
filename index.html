@@ -10,7 +10,7 @@
   <meta property="og:title" content="Global Partners｜日本での暮らしを、住まいから。">
   <meta property="og:description" content="留学生・技能実習生と、学校・生活サービス事業者をつなぐ。株式会社 Global Partnersの会社・事業紹介。">
   <link rel="icon" type="image/svg+xml" href="assets/symbol.svg">
-  <link rel="stylesheet" href="styles.css?v=layered-motion">
+  <link rel="stylesheet" href="styles.css?v=scroll-parallax">
   <title>Global Partners｜日本での暮らしを、住まいから。</title>
 </head>
 <body id="top">
@@ -43,7 +43,7 @@
           </div>
         </div>
         <figure class="hero-media">
-          <div class="hero-photo-frame">
+          <div class="hero-photo-frame" data-parallax>
             <img src="assets/campus.webp" alt="日本のキャンパスで会話をしながら歩く学生たちのイメージ" width="1152" height="864" fetchpriority="high">
           </div>
           <figcaption>日本での学生生活のイメージ</figcaption>
@@ -99,14 +99,16 @@
             <h3 id="vision-heading">住まいも、日々の暮らしも、<br>ひとつの窓口で。</h3>
             <p>住まい探し、入居時に必要な家具・家電、日々の食事などを、ひとつのプラットフォームから探せるようにする構想です。学校、不動産会社、生活サービス事業者と連携し、新生活を始める人が必要なサービスを見つけ、利用できる環境を目指します。</p>
           </div>
-          <img class="vision-image" data-reveal src="assets/living-vision.webp" alt="学生たちが歩く街に、学校、住まいへの家具の配達、食料品店や食堂がある様子" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="vision-media" data-reveal data-parallax>
+            <img class="vision-image" src="assets/living-vision.webp" alt="学生たちが歩く街に、学校、住まいへの家具の配達、食料品店や食堂がある様子" width="1440" height="960" loading="lazy" decoding="async">
+          </div>
         </section>
       </div>
     </section>
 
     <section id="company" class="section company" aria-labelledby="company-heading">
       <div class="shell company-grid">
-        <figure class="company-media" data-reveal>
+        <figure class="company-media" data-reveal data-parallax>
           <img src="assets/city.webp" alt="緑のあるテラスから東京の街を望むイメージ" width="1280" height="720" loading="lazy">
         </figure>
         <div>
@@ -155,6 +157,38 @@
       } else {
         heroPhoto.addEventListener('load', revealHeroPhoto, { once: true });
       }
+
+      const parallaxFrames = [...document.querySelectorAll('[data-parallax]')];
+      let parallaxRequest = null;
+
+      const updateParallax = () => {
+        parallaxRequest = null;
+        const viewportHeight = window.innerHeight;
+        const offsets = parallaxFrames.map((frame) => {
+          const { top, height } = frame.getBoundingClientRect();
+          const distanceFromCenter = viewportHeight / 2 - (top + height / 2);
+          const progress = distanceFromCenter / ((viewportHeight + height) / 2);
+          // Match the travel to the extra image area provided by the CSS scale.
+          const travel = Math.min(height * 0.055, 34);
+          return Math.max(-1, Math.min(1, progress)) * travel;
+        });
+
+        parallaxFrames.forEach((frame, index) => {
+          frame.style.setProperty('--parallax-y', offsets[index].toFixed(2) + 'px');
+        });
+      };
+
+      const queueParallax = () => {
+        if (parallaxRequest === null) {
+          parallaxRequest = requestAnimationFrame(updateParallax);
+        }
+      };
+
+      parallaxFrames.forEach((frame) => frame.classList.add('parallax-active'));
+      updateParallax();
+      window.addEventListener('scroll', queueParallax, { passive: true });
+      window.addEventListener('resize', queueParallax);
+      window.addEventListener('pageshow', queueParallax);
 
       if (!('IntersectionObserver' in window)) {
         return;
