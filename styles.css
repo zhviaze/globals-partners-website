@@ -122,11 +122,17 @@ nav a:hover { color: var(--teal); text-decoration: underline; text-underline-off
   .hero-links .button { width: 100%; }
   .footer-inner { align-items: start; flex-direction: column; gap: .5rem; padding-block: 1rem; }
 }
+@keyframes hero-entrance {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @keyframes reveal-in-view {
   from { opacity: .82; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: hero-entrance .9s ease-out backwards; }
+  .hero-media img.is-ready { animation: hero-entrance 1.05s ease-out .18s backwards; }
   [data-reveal].is-revealed { animation: reveal-in-view .48s cubic-bezier(.22, .61, .36, 1); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {

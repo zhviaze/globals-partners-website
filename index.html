@@ -10,7 +10,7 @@
   <meta property="og:title" content="Global Partners｜日本での暮らしを、住まいから。">
   <meta property="og:description" content="留学生・技能実習生と、学校・生活サービス事業者をつなぐ。株式会社 Global Partnersの会社・事業紹介。">
   <link rel="icon" type="image/svg+xml" href="assets/symbol.svg">
-  <link rel="stylesheet" href="styles.css?v=subtle-motion">
+  <link rel="stylesheet" href="styles.css?v=hero-entrance">
   <title>Global Partners｜日本での暮らしを、住まいから。</title>
 </head>
 <body id="top">
@@ -138,11 +138,21 @@
   </footer>
   <script>
     (() => {
-      if (!('IntersectionObserver' in window) ||
-          !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         return;
       }
 
+      const heroPhoto = document.querySelector('.hero-media img');
+      const revealHeroPhoto = () => heroPhoto.classList.add('is-ready');
+      if (heroPhoto.complete && heroPhoto.naturalWidth) {
+        revealHeroPhoto();
+      } else {
+        heroPhoto.addEventListener('load', revealHeroPhoto, { once: true });
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        return;
+      }
       const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
