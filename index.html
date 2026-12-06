@@ -10,7 +10,7 @@
   <meta property="og:title" content="Global Partners｜日本での暮らしを、住まいから。">
   <meta property="og:description" content="留学生・技能実習生と、学校・生活サービス事業者をつなぐ。株式会社 Global Partnersの会社・事業紹介。">
   <link rel="icon" type="image/svg+xml" href="assets/symbol.svg">
-  <link rel="stylesheet" href="styles.css?v=business-vision">
+  <link rel="stylesheet" href="styles.css?v=subtle-motion">
   <title>Global Partners｜日本での暮らしを、住まいから。</title>
 </head>
 <body id="top">
@@ -56,7 +56,7 @@
           <p>留学生・技能実習生の日本での生活を支えるサービスと、留学に関わる学校・事業者のDXとAIX支援に取り組んでいます。</p>
         </div>
         <div class="services-grid">
-          <article class="service service-feature">
+          <article class="service service-feature" data-reveal>
             <p class="service-tag">構築中</p>
             <h3>留学生・技能実習生向け<br>総合生活支援プラットフォーム</h3>
             <p class="service-intro">日本で新生活を始める人が、通学・通勤先や予算に合う住まいを探せるよう、学校や不動産事業者と連携する仕組みを構築しています。</p>
@@ -71,7 +71,7 @@
               </div>
             </dl>
           </article>
-          <article class="service service-secondary">
+          <article class="service service-secondary" data-reveal>
             <p class="service-tag">教育分野</p>
             <h3>デジタルソリューション<br>DXとAIX支援</h3>
             <p class="service-intro">留学分野を中心に、学校や関係事業者の実務を整理し、留学生への案内や事業者間の連携をデジタルで支える仕組みづくりを支援します。</p>
@@ -94,7 +94,7 @@
             <h3 id="vision-heading">住まいも、日々の暮らしも、<br>ひとつの窓口で。</h3>
             <p>住まい探し、入居時に必要な家具・家電、日々の食事などを、ひとつのプラットフォームから探せるようにする構想です。学校、不動産会社、生活サービス事業者と連携し、新生活を始める人が必要なサービスを見つけ、利用できる環境を目指します。</p>
           </div>
-          <img class="vision-image" src="assets/living-vision.webp" alt="学生たちが歩く街に、学校、住まいへの家具の配達、食料品店や食堂がある様子" width="1440" height="960" loading="lazy" decoding="async">
+          <img class="vision-image" data-reveal src="assets/living-vision.webp" alt="学生たちが歩く街に、学校、住まいへの家具の配達、食料品店や食堂がある様子" width="1440" height="960" loading="lazy" decoding="async">
         </section>
       </div>
     </section>
@@ -136,5 +136,26 @@
       <small>© 2026 Global Partners</small>
     </div>
   </footer>
+  <script>
+    (() => {
+      if (!('IntersectionObserver' in window) ||
+          !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('[data-reveal]').forEach((element) => {
+        observer.observe(element);
+      });
+    })();
+  </script>
 </body>
 </html>

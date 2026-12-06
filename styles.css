@@ -122,6 +122,18 @@ nav a:hover { color: var(--teal); text-decoration: underline; text-underline-off
   .hero-links .button { width: 100%; }
   .footer-inner { align-items: start; flex-direction: column; gap: .5rem; padding-block: 1rem; }
 }
+@keyframes reveal-in-view {
+  from { opacity: .82; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].is-revealed { animation: reveal-in-view .48s cubic-bezier(.22, .61, .36, 1); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .button { transition: background-color .15s, transform .18s ease-out; }
+  .button:hover { transform: translateY(-2px); }
+  .button:active { transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   .button { transition: none; }
